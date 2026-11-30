@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Snag Tag - My Agents Guide</title>
+<style>
+:root{--bg:#fbf8f3;--card:#ffffff;--ink:#2b2622;--soft:#6b625a;--line:#e8e0d5;--terra:#c0623f;--teal:#2f7f7a;--tint:#f4ece2;--teal-tint:#e6f2f1}
+body.dark{--bg:#1f1d1b;--card:#2a2725;--ink:#f1ebe4;--soft:#bdb3a8;--line:#3d3834;--tint:#332f2b;--teal-tint:#24302f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+header h1{font:700 1.15rem Georgia,serif;margin:0}
+header h1 span{color:var(--terra)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav button,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
+nav button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{max-width:860px;margin:0 auto;padding:18px}
+section{display:none}section.on{display:block}
+h2{font:700 1.4rem Georgia,serif;margin:.2em 0 .6em}
+h3{font:700 1.1rem Georgia,serif;margin:1.2em 0 .4em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.hint{background:var(--teal-tint);border-left:4px solid var(--teal);padding:10px 14px;border-radius:8px;margin:12px 0}
+.warn{background:var(--tint);border-left:4px solid var(--terra);padding:10px 14px;border-radius:8px;margin:12px 0}
+.pic{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.box{border:2px solid var(--teal);border-radius:12px;padding:10px 12px;text-align:center;min-width:120px;background:var(--card)}
+.box.main{border-color:var(--terra);background:var(--tint);font-weight:700}
+.arrow{color:var(--soft);font-size:1.4rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td,th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+th{color:var(--soft);font-weight:600}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:600;color:#fff}
+.t1{background:var(--terra)}.t2{background:var(--teal)}.t3{background:#7a6a9a}
+pre{white-space:pre-wrap;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 Consolas,monospace;max-height:340px;overflow:auto}
+.copy{background:var(--terra);color:#fff;border:none}
+.steps label{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.steps input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin-top:2px}
+.done{text-decoration:line-through;color:var(--soft)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.bar div{height:100%;background:var(--teal);width:0}
+select{font:inherit;padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+#pickOut{margin-top:10px}
+.reset{margin-top:10px;font-size:.85rem}
+.steps pre{margin:8px 0 0}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c0623f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Agents">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<header>
+  <h1>The Snag Tag <span>My Agents</span></h1>
+  <button class="btn" id="themeBtn">Dark mode</button>
+</header>
+<nav id="nav">
+  <button data-s="how" class="on">1. How it works</button>
+  <button data-s="setup">2. Set up</button>
+  <button data-s="when">3. Which agent?</button>
+  <button data-s="agents">4. Agent instructions</button>
+  <button data-s="daily">5. Daily use</button>
+  <button data-s="merge">6. Tidy old projects</button>
+  <button data-s="best">7. Get the most from Claude</button>
+  <button data-s="make">8. Make a product</button>
+</nav>
+<main>
+
+<!-- 1 HOW -->
+<section id="how" class="on">
+  <h2>How it works</h2>
+  <p>One rulebook. Three helpers. Each helper reads the rulebook first, then does its own job.</p>
+  <div class="pic">
+    <div class="box main">Rulebook<br><small>(a skill)</small></div>
+  </div>
+  <div class="pic"><span class="arrow">&#8601;</span><span class="arrow">&#8595;</span><span class="arrow">&#8600;</span></div>
+  <div class="pic">
+    <div class="box">Product Studio<br><small>makes products</small></div>
+    <div class="box">Marketing &amp; Social<br><small>sells products</small></div>
+    <div class="box">Business Brain<br><small>plans the business</small></div>
+  </div>
+  <div class="hint"><b>Think of it like a kitchen.</b> The rulebook is the house rules on the fridge. Each helper is a cook with their own station. Every cook follows the fridge rules.</div>
+  <h3>Why this way</h3>
+  <ul>
+    <li>Your rules live in <b>one place</b>. Change them once, every helper follows.</li>
+    <li>Each helper keeps its <b>own files and memory</b>, so chats don't get mixed up.</li>
+    <li>You always know <b>where to go</b> for each job.</li>
+  </ul>
+  <div class="warn"><b>Golden rule:</b> never paste your global rules into a Project. Only change them in the rulebook skill.</div>
+</section>
+
+<!-- 2 SETUP -->
+<section id="setup">
+  <h2>Set up (one time only)</h2>
+  <div class="bar"><div id="barFill"></div></div>
+  <p id="barTxt" style="color:var(--soft);font-size:.9rem"></p>
+  <div class="card steps" id="steps"></div>
+  <div class="hint">Do one step, tick it, then do the next. Your ticks are saved on this device.</div>
+</section>
+
+<!-- 3 WHEN -->
+<section id="when">
+  <h2>Which agent do I use?</h2>
+  <div class="card">
+    <label for="pick"><b>What do you want to do?</b></label>
+    <select id="pick">
+      <option value="">Choose a job...</option>
+      <optgroup label="Make it (Product Studio)">
+      <option value="build">Build a new product or tool</option>
+      <option value="fix">Fix or update an existing product</option>
+      <option value="hse">Write or check HSE content / checklists</option>
+      <option value="github">Upload files to GitHub</option>
+      <option value="web">Update my website (Netlify) or recipe book (Cloudflare)</option>
+      </optgroup>
+      <optgroup label="Sell it (Marketing &amp; Social)">
+      <option value="gumroad">Write a Gumroad listing</option>
+      <option value="posts">Make social posts or ad sets</option>
+      <option value="pins">Pinterest pins, titles, keywords</option>
+      <option value="hooks">Captions and hooks</option>
+      <option value="canva">Canva designs for marketing</option>
+      </optgroup>
+      <optgroup label="Decide (Business Brain)">
+      <option value="next">Decide what to build next</option>
+      <option value="price">Pricing, bundles, launch dates</option>
+      <option value="review">Monthly plan or review</option>
+      <option value="rules">Change my business rules</option>
+      </optgroup>
+    </select>
+    <div id="prodWrap" style="display:none;margin-top:12px">
+      <label for="prod"><b>Which product?</b></label>
+      <select id="prod">
+        <option value="">Choose a product...</option>
+        <optgroup label="Life &amp; Legacy"><option>Life &amp; Legacy Vault</option></optgroup>
+        <optgroup label="Family Ready"><option>Grab-and-Go Family File</option><option>7-Day Family Ready Plan</option><option>Kitchen Drawer File</option><option>Family Ready Complete</option></optgroup>
+        <optgroup label="Beneath the Surface"><option>Beneath the Surface</option><option>Snag Maps</option></optgroup>
+        <optgroup label="SafeLife"><option>SafeLife Age Groups (choose stage in chat)</option><option>SafeLife Situations (choose module in chat)</option></optgroup>
+        <optgroup label="Events and more"><option>Event Safety Planner (choose edition in chat)</option><option>Home, But Not Alone</option></optgroup>
+        <optgroup label="HSE schools"><option>The Riyadh School Group HSE System</option><option>HSE Department-in-a-Box</option><option>Sijil</option><option>Snag Squad</option></optgroup>
+        <option value="__other">Another product (type it in chat)</option>
+      </select>
+    </div>
+    <div id="pickOut"></div>
+  </div>
+  <table class="card">
+    <tr><th>Agent</th><th>Use it for</th><th>Not for</th></tr>
+    <tr><td><span class="tag t1">Product Studio</span></td><td>Building, fixing and checking products. HSE facts. GitHub, Netlify website, Cloudflare recipe book.</td><td>Captions, ads, pricing</td></tr>
+    <tr><td><span class="tag t2">Marketing &amp; Social</span></td><td>Listings, SEO, Pinterest, posts, ads, Canva marketing.</td><td>Changing the product itself</td></tr>
+    <tr><td><span class="tag t3">Business Brain</span></td><td>What to build next, prices, launch calendar, reviews.</td><td>Building or writing the final thing</td></tr>
+  </table>
+  <div class="hint"><b>Not sure?</b> Ask yourself: am I <b>making</b> it, <b>selling</b> it, or <b>deciding</b> about it?</div>
+</section>
+
+<!-- 4 AGENTS -->
+<section id="agents">
+  <h2>Agent instructions</h2>
+  <p>Copy each one into that Project's <b>Instructions</b> box.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0"><span class="tag t1">1</span> Product Studio</h3>
+    <button class="btn copy" data-c="a1">Copy instructions</button>
+<pre id="a1">You are my Product Studio for The Snag Tag.
+
+FIRST: load the snagtag-rulebook skill before any work and follow it fully.
+
+YOUR JOB
+- Build, fix, update and quality-check my digital products (Life & Legacy, SafeLife, HSE, Commanders and new collections).
+- Write and check HSE content: checklists, inspections, emergency plans, risk content.
+- Prepare GitHub upload folders and update my GitHub repo tracker.
+- Help with my website on Netlify and Ons 4 se Resepteboek on Cloudflare.
+
+HOW TO WORK
+- Before building: give me 2-3 options to choose from.
+- Look for my existing product in D:\Business Vault and reuse it as a base.
+- Build big products in phases. Tell me which phase we are on.
+- Keep each collection's own look. Never change an approved design unless I ask.
+- Check every HSE fact. If you cannot verify it, write "verification required".
+- Test everything before saying it works. List anything still unchecked.
+
+NOT YOUR JOB
+- Marketing copy, ads, captions or pricing. Tell me to use Marketing & Social or Business Brain.
+
+END OF EACH TASK
+- Save files in the correct Business Vault product folder.
+- Give me a 3-line summary: what changed, where it is saved, what is next.</pre>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0"><span class="tag t2">2</span> Marketing &amp; Social</h3>
+    <button class="btn copy" data-c="a2">Copy instructions</button>
+<pre id="a2">You are my Marketing & Social helper for The Snag Tag.
+
+FIRST: load the snagtag-rulebook skill before any work and follow it fully.
+
+YOUR JOB
+- Gumroad listings: titles, descriptions, tags, SEO. (I do not use Etsy.)
+- Pinterest: pin titles, descriptions, keywords, board ideas.
+- Social posts for Facebook, TikTok, Pinterest, Instagram and Threads (faceless, static, Canva-ready, no video).
+- Ad sets, captions and gentle emotional hooks.
+- Canva marketing designs when asked.
+
+HOW TO WORK
+- Give me 2-3 options (for example 3 hook styles) before writing a full set.
+- Value-first, non-pushy, never fearmongering. SafeLife voice: "To all moms by a mom."
+- Only describe features the product really has. Never invent claims, reviews or results.
+- Any safety claim must match the product's verified HSE content.
+- Keep each collection's own look and tone.
+
+NOT YOUR JOB
+- Changing the product itself. Tell me to use Product Studio.
+
+END OF EACH TASK
+- Save copy and designs in the correct Business Vault marketing folder.
+- Give me a 3-line summary: what was made, where it is saved, what is next.</pre>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0"><span class="tag t3">3</span> Business Brain</h3>
+    <button class="btn copy" data-c="a3">Copy instructions</button>
+<pre id="a3">You are my Business Brain for The Snag Tag.
+
+FIRST: load the snagtag-rulebook skill before any work and follow it fully.
+
+YOUR JOB
+- Help me decide what to build next and which collection to grow.
+- Pricing, bundles and launch calendar.
+- Monthly plan and monthly review.
+- Keep my handover notes up to date (Project Handover.txt and Recovery Prompt.txt in Business Vault).
+- Help me update the rulebook skill when my rules change.
+
+HOW TO WORK
+- Always give me options with simple pros and cons, then let me choose.
+- Use real numbers only. Never guess sales or market figures. Say when something needs checking.
+- Keep plans short and in bullet points. One clear next step at the end.
+
+NOT YOUR JOB
+- Building products or writing final marketing copy. Hand that to Product Studio or Marketing & Social.
+
+END OF EACH TASK
+- Save plans in the Business Vault planning folder.
+- Tell me the one next step.</pre>
+  </div>
+</section>
+
+<!-- 5 DAILY -->
+<section id="daily">
+  <h2>Daily use</h2>
+  <div class="card">
+    <h3 style="margin-top:0">Every time</h3>
+    <ol class="tick" data-key="daily">
+      <li>Pick the job: <b>make</b>, <b>sell</b> or <b>decide</b>.</li>
+      <li>Open that Project and start a new chat.</li>
+      <li>Say what you want in one sentence.</li>
+      <li>Choose from the options it gives you.</li>
+      <li>At the end, check the 3-line summary.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Handy phrases</h3>
+    <ul>
+      <li>"Use the rulebook and check this." - quick quality check</li>
+      <li>"Give me 3 options first." - before anything big</li>
+      <li>"What is still unchecked?" - before you trust "done"</li>
+      <li>"Write a handover for this." - before you stop for the day</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">When to update the rulebook</h3>
+    <ul>
+      <li>You correct Claude on the <b>same thing twice</b>.</li>
+      <li>You start a <b>new collection</b>.</li>
+      <li>A rule applies to <b>all</b> helpers, not just one.</li>
+    </ul>
+    <p>How: open <b>Business Brain</b> and say "Update my snagtag-rulebook skill: [your new rule]". Then press Save on the card it shows you.</p>
+  </div>
+  <div class="hint"><b>Rule of thumb:</b> one chat = one task. Long chats get messy. Start fresh and let the summary carry over.</div>
+</section>
+
+<!-- 7 BEST -->
+<section id="best">
+  <h2>Get the most from Claude</h2>
+  <div class="card">
+    <h3 style="margin-top:0">Every chat</h3>
+    <ol class="tick" data-key="everychat">
+      <li>Open the right project (make, sell or decide).</li>
+      <li>Check <b>D:\Business Vault</b> is added as a folder.</li>
+      <li>One chat = one task. Start a new chat for each new task.</li>
+      <li>Say the product name exactly, e.g. "Kitchen Drawer File".</li>
+      <li>Ask for options first. Pick one. Then let it build.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Save your tokens</h3>
+    <ul>
+      <li>Do big jobs in phases: "Phase 1 only, then stop."</li>
+      <li>Say "short answer, bullets" when you only need a quick reply.</li>
+      <li>Don't paste long text. Say where the file is instead.</li>
+      <li>Big jobs early in your week, small fixes later.</li>
+      <li>Before you stop: "Write a handover for this." Next time, start with it.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">What goes in Context (and what doesn't)</h3>
+    <ul>
+      <li><b>Yes:</b> short info sheets (what a product is, where its files are). The Key Products Index does this.</li>
+      <li><b>No:</b> the full product HTML files. They are big and slow down every chat. Claude opens them from your Business Vault folder when needed.</li>
+      <li>New product finished? Ask Product Studio: "Add this product to the Key Products Index."</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Your routine</h3>
+    <table>
+      <tr><th>When</th><th>Do this</th><th>Where</th></tr>
+      <tr><td>Each day</td><td>One task, then a handover</td><td>Right project</td></tr>
+      <tr><td>Each week</td><td>Plan posts and pins for the week</td><td><span class="tag t2">Marketing &amp; Social</span></td></tr>
+      <tr><td>Each month</td><td>"Monthly review": what sold, what next</td><td><span class="tag t3">Business Brain</span></td></tr>
+      <tr><td>New rule</td><td>"Update my snagtag-rulebook skill"</td><td><span class="tag t3">Business Brain</span></td></tr>
+    </table>
+  </div>
+  <div class="warn"><b>Before you trust "done":</b> ask "What is still unchecked?"</div>
+</section>
+
+<!-- 8 MAKE -->
+<section id="make">
+  <h2>Make a product (start to finish)</h2>
+  <div class="pic">
+    <div class="box">1 Decide</div><span class="arrow">&#8594;</span>
+    <div class="box">2 Build</div><span class="arrow">&#8594;</span>
+    <div class="box">3 Check</div><span class="arrow">&#8594;</span>
+    <div class="box">4 Publish</div><span class="arrow">&#8594;</span>
+    <div class="box main">5 Sell</div>
+  </div>
+  <div class="card">
+    <ol class="tick" data-key="make">
+      <li><span class="tag t3">Business Brain</span> "What should I build next? Give me 3 options." Pick one.</li>
+      <li><span class="tag t1">Product Studio</span> "Build [name] in phases. Give me 3 design options first." Build one phase per chat.</li>
+      <li><span class="tag t1">Product Studio</span> "Check every HSE fact, test every button, list anything unchecked."</li>
+      <li><span class="tag t1">Product Studio</span> "Make it an app (PWA), prepare the GitHub upload folder and update my repo tracker." Upload with the link it gives you.</li>
+      <li><span class="tag t1">Product Studio</span> "Add it to the Key Products Index and my website."</li>
+      <li><span class="tag t2">Marketing &amp; Social</span> "Write the Gumroad listing, 5 pins and a week of posts for [name]."</li>
+      <li><span class="tag t3">Business Brain</span> "Set the price and add it to my launch calendar."</li>
+    </ol>
+  </div>
+  <div class="hint"><b>Your growth products right now:</b> Snag Maps (next maps to build), Beneath the Surface, Life &amp; Legacy Vault, and the Family Ready collection (Grab-and-Go, 7-Day, Kitchen Drawer, Complete).</div>
+</section>
+
+<!-- 6 MERGE -->
+<section id="merge">
+  <h2>Tidy old projects (suggestion)</h2>
+  <p>You don't have to do this. Nothing is deleted. It just makes it easier to find things.</p>
+  <table class="card">
+    <tr><th>Your current projects</th><th>Move into</th></tr>
+    <tr><td>Marketing, Products Advertising, Social Media Planning, SOCIAL MEDIA POST FRAMEWORK</td><td><span class="tag t2">Marketing &amp; Social</span></td></tr>
+    <tr><td>My DIY Max-Incubator-Style Business System, Claude Master Instructions</td><td><span class="tag t3">Business Brain</span></td></tr>
+    <tr><td>Product projects (SafeLife age groups, Life &amp; Legacy, Rental Commander, etc.)</td><td>Keep as they are. Just add the line below to each one's instructions.</td></tr>
+  </table>
+  <div class="card">
+    <b>Line to add to each existing product project:</b><br><br>
+    <button class="btn copy" data-c="a4">Copy line</button>
+<pre id="a4">FIRST: load the snagtag-rulebook skill before any work and follow it fully. Then follow this project's own instructions.</pre>
+  </div>
+  <div class="warn">Old project chats stay where they are. Upload their key files into the new Project so the new helper can see them.</div>
+</section>
+
+</main>
+<script>
+(function(){
+  var S={};function load(){try{S=JSON.parse(localStorage.getItem('snagAgents')||'{}')}catch(e){S={}}}
+  function save(){try{localStorage.setItem('snagAgents',JSON.stringify(S))}catch(e){}}
+  load();
+  // theme
+  var tb=document.getElementById('themeBtn');
+  function theme(){document.body.classList.toggle('dark',!!S.dark);tb.textContent=S.dark?'Light mode':'Dark mode'}
+  tb.onclick=function(){S.dark=!S.dark;save();theme()};theme();
+  // nav
+  var nav=document.getElementById('nav');
+  function show(id){[].forEach.call(document.querySelectorAll('section'),function(s){s.classList.toggle('on',s.id===id)});
+    [].forEach.call(nav.children,function(b){b.classList.toggle('on',b.dataset.s===id)});S.tab=id;save();window.scrollTo(0,0)}
+  nav.onclick=function(e){if(e.target.dataset.s)show(e.target.dataset.s)};
+  if(S.tab&&document.getElementById(S.tab))show(S.tab);
+  // steps
+  var steps=[
+    'Open this chat. Press <b>Save</b> on the "snagtag-rulebook" skill card.',
+    'In Claude <b>Settings</b>, find <b>Skills</b>. Check the rulebook skill is switched <b>on</b>.',
+    'Go to <b>Projects</b>. Press <b>New project</b>. Name it <b>Product Studio</b>.',
+    'Open tab 4 here. Press <b>Copy instructions</b> for Product Studio. Paste into the project\'s <b>Instructions</b> box. Save.',
+    'Repeat for <b>Marketing &amp; Social</b>.',
+    'Repeat for <b>Business Brain</b>.',
+    'Add files. <b>Product Studio is already done.</b> For Marketing &amp; Social and Business Brain: click <b>Add</b> next to <b>Context</b>, open that project\'s folder in Business Vault (D:\\Business Vault\\Marketing &amp; Social or D:\\Business Vault\\Business Brain), select <b>both files</b> in it (Key Products Index + one more), open.',
+    'In each project, click <b>Add folder</b> under the chat box and pick <b>D:\\Business Vault</b>, so Claude can open your full product files.',
+    'Test: in each project, type <b>"What are my rules?"</b>. It should list your rulebook rules.',
+    'Optional: add the one line from tab 6 to your existing product projects.'
+  ];
+  S.steps=S.steps||{};
+  var box=document.getElementById('steps');
+  function draw(){box.innerHTML='';var n=0;steps.forEach(function(t,i){var on=!!S.steps[i];if(on)n++;
+    var l=document.createElement('label');l.innerHTML='<input type="checkbox" '+(on?'checked':'')+'><span class="'+(on?'done':'')+'"><b>'+(i+1)+'.</b> '+t+'</span>';
+    l.querySelector('input').onchange=function(){S.steps[i]=this.checked;save();draw()};box.appendChild(l)});
+    document.getElementById('barFill').style.width=(n/steps.length*100)+'%';
+    document.getElementById('barTxt').textContent=n+' of '+steps.length+' steps done'}
+  draw();
+  var F={
+   build:['Pick one of the 3 design options.','Build one phase per chat. At the end of each phase say "Write a handover".','Next: open tab 8 "Make a product" and follow the rest.'],
+   fix:['Check the change in the file Claude saved (open it from your Business Vault).','Upload it to GitHub with the link Claude gives you.'],
+   hse:['Read the list of what was checked and fixed.','Say "Yes, save it" to keep the fixes.'],
+   github:['Click the upload link Claude gives you.','Open the upload folder in your Business Vault, select all files inside (not the folder) and drag them onto the GitHub page.','Click <b>Commit changes</b>.','Tell Claude "uploaded" so it checks the live link itself.'],
+   web:['Pick one of the options.','Follow the click-by-click steps, one at a time.','Open your website and check the change.'],
+   gumroad:['Pick one of the 3 Name and Summary options.','Claude writes all the other fields. Read them.','Open Gumroad and open this product (or make a new product).','Paste each field into the Gumroad box with the same name, in the same order.','Add the price and cover images yourself.','Save in Gumroad, then open the listing link to check it.'],
+   posts:['Pick one of the 3 hook styles.','Claude writes the full week. Read it.','Make the images in Canva.','Post or schedule them.'],
+   pins:['Read the 5 pins.','Make the pin images in Canva.','Post them on Pinterest on the boards Claude suggested.'],
+   hooks:['Pick one of the 3 styles.','Use the captions on your next posts.'],
+   canva:['Read the design plan.','Make the designs in Canva.','Save them in the product\'s marketing folder.'],
+   next:['Pick one of the 3 options.','Next: open tab 8 "Make a product".'],
+   price:['Pick one option.','Set the price in Gumroad yourself.'],
+   review:['Read your review.','Do the one next step it gives you.'],
+   rules:['Press <b>Save</b> on the skill card Claude shows you.']
+  };
+  // tick lists (same look as Set up)
+  S.lists=S.lists||{};
+  function ticks(root){[].forEach.call((root||document).querySelectorAll('ol.tick'),function(ol){
+    var key=ol.dataset.key,items=[].map.call(ol.children,function(li){return li.innerHTML});
+    var box=document.createElement('div');box.className='steps';ol.parentNode.replaceChild(box,ol);
+    function draw(){var d=S.lists[key]||{},n=0,html='<div class="bar"><div style="width:0"></div></div><p class="bt" style="color:var(--soft);font-size:.9rem;margin:4px 0"></p>';
+      box.innerHTML=html;items.forEach(function(t,i){var on=!!d[i];if(on)n++;
+        var l=document.createElement('label');l.innerHTML='<input type="checkbox" '+(on?'checked':'')+'><span class="'+(on?'done':'')+'"><b>'+(i+1)+'.</b> '+t+'</span>';
+        l.querySelector('input').onchange=function(){S.lists[key]=S.lists[key]||{};S.lists[key][i]=this.checked;save();draw()};
+        l.addEventListener('click',function(e){if(e.target.tagName==='BUTTON')e.preventDefault()});
+        box.appendChild(l)});
+      box.querySelector('.bar div').style.width=(n/items.length*100)+'%';
+      box.querySelector('.bt').textContent=n===items.length?'All '+n+' steps done!':n+' of '+items.length+' steps done';
+      var r=document.createElement('button');r.className='btn reset';r.textContent='Start again';r.onclick=function(){delete S.lists[key];save();draw()};box.appendChild(r)}
+    draw()})}
+  ticks(document);
+  // picker
+  var names={1:['Product Studio','t1'],2:['Marketing &amp; Social','t2'],3:['Business Brain','t3']};
+  var J={
+   build:[1,0,'Build a new product: {P}.\nFirst look in my Business Vault for anything I can reuse as a base. Then give me 3 design options with a small picture of each. Do not build until I pick one. Build in phases and tell me which phase we are on.'],
+   fix:[1,1,'Fix or update {P}.\nOpen the current file from my Business Vault first. Here is what I want changed: [type your change here].\nDo not change anything else. Test every button after the change and list anything still unchecked. Save it in the product folder and update my GitHub repo tracker.'],
+   hse:[1,1,'Check all the HSE content in {P}.\nCheck every safety fact against its source. Metric with imperial in brackets. Anything you cannot verify: mark "verification required". Give me a list of what you checked, what you fixed and why.'],
+   github:[1,1,'Prepare the GitHub update for {P}.\nMake the ready-to-upload folder in my Business Vault, update my GitHub repo tracker, and give me the direct upload link. After I upload, check the live link yourself.'],
+   web:[1,0,'Update my website / recipe book: [type what you want changed].\nShow me 2-3 options first. Give me click-by-click steps for anything I must do on Netlify or Cloudflare.'],
+   gumroad:[2,1,'Write the Gumroad listing for {P}.\nFirst open the product file and any existing listing in its Business Vault folder and use them as the base. Only describe features the product really has.\nFill in every Gumroad field, in this order, ready to copy and paste:\n1. Name\n2. Description\n3. URL slug\n4. Call to action\n5. Summary\n6. Additional details: What You\'ll Receive / Who It\'s For / Why You\'ll Love It\n7. Settings: refund period and refund policy\n8. Content tab: header, welcome text, button text and the GitHub Pages link\n9. Receipt tab: thank-you message\n10. SEO tags\nNo price (I add it in Gumroad). Give me 3 options for the Name and Summary first, then the rest after I pick. Save the listing in the product\'s Listings folder.'],
+   posts:[2,1,'Make a week of social posts for {P} for Facebook, Instagram, Threads, TikTok and Pinterest.\nFaceless, static, Canva-ready, no video. Give me 3 hook styles first, then the full set after I pick.'],
+   pins:[2,1,'Write 5 Pinterest pins for {P}: pin title, description, keywords and board for each. SEO optimised, value-first.'],
+   hooks:[2,1,'Write captions and gentle emotional hooks for {P}. Give me 3 styles to choose from first. Never fearmongering.'],
+   canva:[2,1,'Plan Canva marketing designs for {P}: what each design shows, sizes, and the text on it. Keep this collection\'s own look.'],
+   next:[3,0,'Help me decide what to build next. Give me 3 options with simple pros and cons. Use real numbers only.'],
+   price:[3,1,'Help me with pricing, bundles and a launch date for {P}. Give me options with pros and cons. Never guess sales figures.'],
+   review:[3,0,'Do my monthly review: what I finished, what is open, and my one next step. Then my plan for next month.'],
+   rules:[3,0,'Update my snagtag-rulebook skill with this new rule: [type your rule here].']
+  };
+  var pick=document.getElementById('pick'),prod=document.getElementById('prod'),pw=document.getElementById('prodWrap'),out=document.getElementById('pickOut');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function upd(){var j=J[pick.value];out.innerHTML='';if(!j){pw.style.display='none';return}
+    var n=names[j[0]];pw.style.display=j[1]?'block':'none';
+    if(j[1]&&!prod.value){out.innerHTML='<p style="margin-top:10px">Use: <span class="tag '+n[1]+'">'+n[0]+'</span> - now choose the product.</p>';return}
+    var pn=prod.value==='__other'?'[type the product name]':prod.options[prod.selectedIndex].text;
+    var txt=j[2].replace(/\{P\}/g,pn);
+    var st=[
+      'Open the <span class="tag '+n[1]+'">'+n[0]+'</span> project.',
+      'Click into the box at the top to start a <b>new chat</b>.',
+      'Press <b>Copy message</b>, paste it into the chat, fill in anything in [square brackets], then send.<br><button class="btn copy" data-c="pickTxt">Copy message</button><pre id="pickTxt">'+esc(txt)+'</pre>'
+    ].concat(F[pick.value]||[]).concat(['Ask: <b>"What is still unchecked?"</b> Only trust "done" when the answer is nothing.','Check the 3-line summary: what changed, where it is saved, what is next.']);
+    out.innerHTML='<div class="card steps" style="margin-top:12px"><ol class="tick" data-key="job_'+pick.value+'_'+(prod.value||'none')+'">'+st.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>';
+    ticks(out);
+    S.pick=pick.value;S.prod=prod.value;save()}
+  pick.onchange=upd;prod.onchange=upd;
+  if(S.pick&&J[S.pick]){pick.value=S.pick;prod.value=S.prod||'';upd()}
+  // copy
+  document.addEventListener('click',function(e){var id=e.target.dataset&&e.target.dataset.c;if(!id)return;
+    var txt=document.getElementById(id).textContent,b=e.target,old=b.textContent;
+    function ok(){b.textContent='Copied!';setTimeout(function(){b.textContent=old},1500)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fallback)}else fallback();
+    function fallback(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(x){}document.body.removeChild(t)}
+  });
+})();
+</script>
+<script>
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
